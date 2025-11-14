@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+        <link rel="stylesheet" href="./style.css"/>
+        <title>ToDoList</title>
+    </head>
+
+    <body class="whole">
+        <div class="overall">
+            <div class="title">ToDoList</div>
+            <div class="input">
+                <input id="inputBox"  class="inputBox" type="text" placeholder="add a task"/>
+                <div class="btn" onclick="addTask();">
+                    <div class="addTxt">Add</div>
+                </div>
+            </div>
+
+       
+            <ul id="taskList"></ul>
+            
+        </div>
+        <script>
+            let taskList=document.getElementById("taskList");
+            let inputBox=document.getElementById("inputBox");
+            taskList.addEventListener("click",function(e){
+                //创建一个监听器，监听列表中哪个标签被点击了,分别进行相应的操作
+                let tar=e.target;//得到点击事件的触发标签
+                if(tar.tagName=='LI'){
+                    //如果是li标签被点击，将其样式更改为finished
+                    tar.classList.toggle("finished");
+                }else if(tar.className=="pencile"||tar.className=="pencile mouse"){
+                    //如果是修改标签被点击，让用户可以更改任务详情
+                    let updatedTask=window.prompt("请输入更改的任务","");
+                    tar.parentElement.id="temID";
+                    let tem=document.getElementById("temID");
+                    //这里重新命名id，用getElementById方法重新找到父级标签物件
+                    // 不然用tar.parentElement一直报错说没有appendChild这个方法
+                    //下面是更改li标签内容
+                    tem.innerHTML=updatedTask;
+                    let btn1=document.createElement("button");
+                    btn1.className="pencile";
+                    pencileEffect(btn1);
+                    let btn2=document.createElement("button");
+                    btn2.className="delete";
+                    deleteEffect(btn2);
+                    tem.appendChild(btn1);
+                    tem.appendChild(btn2);
+                    tem.id="";
+                }else if(tar.className=="delete"||tar.className=="delete mouse"){
+                    //如果是删除标签被点击，删除这条任务
+                    tar.parentElement.remove();
+                }
+                    
+                
+            });
+            
+            function addTask(){
+                if(inputBox.value==""){
+                    alert("你还没有输入任务哦");
+                }else{
+                    let newTask=document.createElement("li");
+                    newTask.innerHTML=inputBox.value;
+                    let btn1=document.createElement("button");
+                    btn1.className="pencile";
+                    pencileEffect(btn1);
+                    let btn2=document.createElement("button");
+                    btn2.className="delete";
+                    deleteEffect(btn2);
+                    newTask.appendChild(btn1);
+                    newTask.appendChild(btn2);
+                    taskList.appendChild(newTask);
+                    inputBox.value="";
+                }
+            }
+
+            function pencileEffect(btn){
+                btn.addEventListener("mouseover",function(){
+                    this.classList.add("mouse");
+                })
+                btn.addEventListener("mouseout",function(){
+                    this.className="pencile";
+                })
+            }
+            function deleteEffect(btn){
+                btn.addEventListener("mouseover",function(){
+                    this.classList.add("mouse");
+                })
+                btn.addEventListener("mouseout",function(){
+                    this.className="delete";
+                })
+            }
+            
+
+            
+        </script>
+    </body>
+</html>
+

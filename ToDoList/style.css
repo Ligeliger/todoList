@@ -1,0 +1,174 @@
+.whole{
+    display:flex;
+    justify-content:center;
+    background-color:beige;
+}
+
+.overall{
+    background-color:rgb(218, 235, 170);
+    width:600px;
+    height:750px;
+    margin-top:50px;
+    border-radius:50px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.title{
+    flex:none;
+    margin-top:40px;
+    font-size:40px;
+    font-weight:bold;
+}
+.input{
+    flex:none;
+    display:flex;
+    justify-content:center;
+    width:90%;
+    margin-top:20px;
+    margin-bottom:25px;
+}
+
+.inputBox{
+    flex:none;
+    outline:none;
+    width:70%;height:40px;
+    font-size:25px;
+    background-color:rgb(251, 246, 237);
+    border-radius:50px;
+    border:1px solid rgb(251, 246, 237);
+    margin-right:20px;
+}
+::placeholder {
+  font-size:20px;
+  padding-left:20px;
+}
+.btn{
+    flex:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:20%;height:40px;
+    border:1px solid rgb(248, 90, 16);
+    background-color:rgb(248, 90, 16);
+    border-radius:50px;
+    cursor:pointer;  
+}
+.addTxt{
+    font-size:20px;
+    font-weight:bold;
+    color:rgb(251, 246, 237);
+
+}
+
+ul{
+    background-color:beige;
+    width:80%;
+    height: 500px;
+    border-radius: 20px;
+    overflow-y:scroll;
+}
+ul li{
+    
+    list-style: none;
+    cursor:pointer;
+    font-size:23px;
+    padding:12px 8px 12px 50px;
+    position:relative;
+}
+ul li::before{
+    content:'';
+    position:absolute;
+    width:30px;
+    height:30px;
+    background-size:cover;
+    background-position:center;
+    background-image:url(clock.png);
+    top:12px;
+    left:0px;
+}
+ul li.finished{
+    text-decoration:line-through;
+}
+ul li.finished::before{
+    content:'';
+    position:absolute;
+    width:30px;
+    height:30px;
+    background-size:cover;
+    background-position:center;
+    background-image:url(done.png);
+    top:12px;
+    left:0px;
+}
+.pencile{
+    background-color:beige;
+    background-image:url(pencil.png);
+    background-size:cover;
+    background-position:center;
+    border:0px;
+    position:absolute;
+    width:30px;
+    height:30px;
+    right:52px;
+    cursor:pointer;
+
+}
+.delete{
+    background-color:beige;
+    background-image:url(delete.png);
+    background-size:cover;
+    background-position:center;
+    border:0px;
+    position:absolute;
+    width:30px;
+    height:30px;
+    right:12px;
+    cursor:pointer;
+}
+.mouse{
+    width:40px;
+    height:40px;
+}
+
+    
+@media(max-width:650px){
+    .overall{
+        width:400px;
+    }
+    .title{
+        font-size:30px;
+    }
+    ul li{
+        font-size:18px;
+        padding:12px 8px 12px 50px;
+    }
+    ul li::before{
+        width:20px;
+        height:20px;
+        top:12px;
+        left:0px;
+    }
+    ul li.finished::before{
+        width:20px;
+        height:20px;
+        top:12px;
+        left:0px;
+    }
+    .pencile{
+        width:20px;
+        height:20px;
+        right:50px;
+
+    }
+    .delete{
+        width:20px;
+        height:20px;
+        right:12px;
+    }
+}
+
+
+
+
